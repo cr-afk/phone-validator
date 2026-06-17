@@ -1,0 +1,9 @@
+{
+  "name": "phone-validator",
+  "main": "src/index.js",
+  "compatibility_date": "2026-06-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "ALLOWED_ORIGIN": "*"
+  }
+}
