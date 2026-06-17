@@ -1,0 +1,15 @@
+{
+  "name": "phone-validator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "google-libphonenumber": "^3.2.43"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
