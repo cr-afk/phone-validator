@@ -36,21 +36,25 @@ export default {
     }
 
     const phone = String(body.phone || '').trim();
-    const country = String(body.country || 'RU').trim().toUpperCase();
+  const country = String(body.country || '').trim().toUpperCase();
 
-    if (!phone) {
-      return json(
-        {
-          valid: false,
-          possible: false,
-          e164: null,
-          country: null,
-          error: 'Phone is required',
-        },
-        400,
-        allowedOrigin
-      );
-    }
+  const parsed = country
+    ? phoneUtil.parseAndKeepRawInput(phone, country)
+    : phoneUtil.parseAndKeepRawInput(phone);
+  
+      if (!phone) {
+        return json(
+          {
+            valid: false,
+            possible: false,
+            e164: null,
+            country: null,
+            error: 'Phone is required',
+          },
+          400,
+          allowedOrigin
+        );
+      }
 
     try {
       const parsed = phoneUtil.parseAndKeepRawInput(phone, country);
